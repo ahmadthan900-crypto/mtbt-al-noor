@@ -1,5 +1,5 @@
 
-name: Build Dafaa APK
+name: Build Dafaa Android APK
 
 on:
   workflow_dispatch:
@@ -13,31 +13,31 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Download project
         uses: actions/checkout@v4
 
-      - name: Extract uploaded ZIP
+      - name: Extract ZIP
         run: |
           mkdir -p project
           unzip -o DafaaStudyApp.zip -d project
 
-      - name: Set up JDK
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Gradle
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: Build APK
-        working-directory: project
-        run: gradle --no-daemon assembleDebug
+      - name: Build Android APK
+        working-directory: project/DafaaStudyApp
+        run: gradle assembleDebug
 
-      - name: Upload APK
+      - name: Upload Android APK
         uses: actions/upload-artifact@v4
         with:
-          name: Dafaa-APK
-          path: project/app/build/outputs/apk/debug/app-debug.apk
+          name: Dafaa-Android-APK
+          path: project/DafaaStudyApp/app/build/outputs/apk/debug/app-debug.apk
